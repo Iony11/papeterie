@@ -14,6 +14,7 @@ use App\Middleware\SecurityHeadersMiddleware;
 use App\Utils\DatabaseFactory;
 use flight\net\Router;
 use App\Controller\CustomerController;
+use App\Middleware\AuthMiddleware;
 
 $router->group('', function (Router $router) use ($config) {
     $router->get('/', [HomeController::class, 'index']);
@@ -30,12 +31,16 @@ $router->group('', function (Router $router) use ($config) {
     }
 }, [SecurityHeadersMiddleware::class]);
 
-
 // Routes pour les clients
-$router->get('/customers', [CustomerController::class, 'index']);
-$router->get('/customers/create', [CustomerController::class, 'create']);
-$router->post('/customers', [CustomerController::class, 'store']);
-$router->get('/customers/@id', [CustomerController::class, 'show']);
-$router->get('/customers/@id/edit', [CustomerController::class, 'edit']);
-$router->post('/customers/@id', [CustomerController::class, 'update']);
-$router->post('/customers/@id/delete', [CustomerController::class, 'delete']);
+$router->group('/customers', function(Router $router) {
+    // La liste est accessible à tous
+    $router->get('', [CustomerController::class, 'index']); 
+    
+    // Routes protégées
+    $router->get('/create', [CustomerController::class, 'create']);
+    $router->post('/', [CustomerController::class, 'store']);
+    $router->get('/@id:[0-9]+', [CustomerController::class, 'show']);
+    $router->get('/@id:[0-9]+/edit', [CustomerController::class, 'edit']);
+    $router->post('/@id:[0-9]+', [CustomerController::class, 'update']);
+    $router->post('/@id:[0-9]+/delete', [CustomerController::class, 'delete']);
+}, [AuthMiddleware::class]); // <-- La correction est ici : on passe le middleware en 3ème argument
