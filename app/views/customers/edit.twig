@@ -1,0 +1,21 @@
+{% extends 'layout.twig' %}
+
+{% block content %}
+    <h1>Modifier le client</h1>
+    {% if errors %}
+        <ul style="color: red;">
+            {% for field, message in errors %}
+                <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <form action="/customers/{{ customer.id }}" method="POST">
+        <label>Nom : <input type="text" name="name" value="{{ customer.name }}" required></label><br>
+        <label>Email : <input type="email" name="email" value="{{ customer.email }}" required></label><br>
+        <label>Téléphone : <input type="text" name="phone" value="{{ customer.phone }}" required></label><br>
+        <label>Adresse : <input type="text" name="address" value="{{ customer.address }}"></label><br>
+        <label>Ville : <input type="text" name="city" value="{{ customer.city }}"></label><br>
+        <button type="submit">Mettre à jour</button>
+    </form>
+    <a href="/customers">Retour à la liste</a>
+{% endblock %}
