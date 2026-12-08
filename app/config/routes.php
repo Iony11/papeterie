@@ -13,6 +13,7 @@ use App\Controller\PostController;
 use App\Middleware\SecurityHeadersMiddleware;
 use App\Utils\DatabaseFactory;
 use flight\net\Router;
+use App\Controller\CustomerController;
 
 $router->group('', function (Router $router) use ($config) {
     $router->get('/', [HomeController::class, 'index']);
@@ -28,3 +29,13 @@ $router->group('', function (Router $router) use ($config) {
         });
     }
 }, [SecurityHeadersMiddleware::class]);
+
+
+// Routes pour les clients
+$router->get('/customers', [CustomerController::class, 'index']);
+$router->get('/customers/create', [CustomerController::class, 'create']);
+$router->post('/customers', [CustomerController::class, 'store']);
+$router->get('/customers/@id', [CustomerController::class, 'show']);
+$router->get('/customers/@id/edit', [CustomerController::class, 'edit']);
+$router->post('/customers/@id', [CustomerController::class, 'update']);
+$router->post('/customers/@id/delete', [CustomerController::class, 'delete']);
