@@ -10,3 +10,14 @@ INSERT INTO customers (name, email, phone, address, city) VALUES
 ('Naina Rasoanaivo',  'naina.rasoanaivo@example.mg','032 55 667 88', 'Lot 45 Bis Tsaralalàna',   'Antananarivo'),
 ('Fara Andrianina',   'fara.andrianina@example.mg', '034 77 889 99', 'Route de l''Université',   'Antsirabe'),
 ('Tiana Ravelo',      'tiana.ravelo@example.mg',    '033 22 334 44', 'Cité Ampefiloha, Bât. C',  'Antananarivo');
+
+DELETE FROM users;
+
+INSERT INTO users (name, email, password, role) VALUES
+('Admin Rakoto',       'admin@madapapeterie.mg',         '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'administrateur'),
+('Gest Randria',       'gestionnaire@madapapeterie.mg',  '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'gestionnaire'),
+('User Rasoa',         'user@madapapeterie.mg',          '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'utilisateur'),
+('Visiteur Anonyme',   'visiteur@madapapeterie.mg',      '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'visiteur');
+
+
+--mdp :password123 (pour tous les role)
