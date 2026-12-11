@@ -1,7 +1,4 @@
--- =========================================================
--- MadaPapeterie — Schéma SQLite
--- ETU003939 — Base de données
--- =========================================================
+
 
 PRAGMA foreign_keys = ON;
 
@@ -41,3 +38,19 @@ CREATE TABLE IF NOT EXISTS users (
 
 CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
 CREATE INDEX IF NOT EXISTS idx_users_role  ON users(role);
+
+
+-- =========================================================
+-- Table categories (Niveau 2)
+-- =========================================================
+CREATE TABLE IF NOT EXISTS categories (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    name        TEXT    NOT NULL UNIQUE,
+    description TEXT,
+    created_at  TEXT    NOT NULL DEFAULT (datetime('now')),
+    updated_at  TEXT    NOT NULL DEFAULT (datetime('now')),
+
+    CHECK (length(trim(name)) BETWEEN 1 AND 100)
+);
+
+CREATE INDEX IF NOT EXISTS idx_categories_name ON categories(name);

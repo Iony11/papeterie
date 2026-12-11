@@ -14,7 +14,11 @@ use App\Middleware\SecurityHeadersMiddleware;
 use App\Utils\DatabaseFactory;
 use flight\net\Router;
 use App\Controller\CustomerController;
+
 use App\Middleware\AuthMiddleware;
+
+use App\Controller\CategoryController;
+
 
 $router->group('', function (Router $router) use ($config) {
     $router->get('/', [HomeController::class, 'index']);
@@ -32,6 +36,7 @@ $router->group('', function (Router $router) use ($config) {
 }, [SecurityHeadersMiddleware::class]);
 // Route publique pour voir la liste
 $router->get('/customers', [CustomerController::class, 'index']);
+
 
 // Routes protégées (Création, Modification, Suppression, Détail)
 $router->group('/customers', function(Router $router) {
@@ -55,3 +60,20 @@ $router->group('/customers', function(Router $router) {
 //     $router->post('/@id:[0-9]+', [CustomerController::class, 'update']);
 //     $router->post('/@id:[0-9]+/delete', [CustomerController::class, 'delete']);
 // }, [AuthMiddleware::class]); // <-- La correction est ici : on passe le middleware en 3ème argument
+
+$router->get('/customers/create', [CustomerController::class, 'create']);
+$router->post('/customers', [CustomerController::class, 'store']);
+$router->get('/customers/@id', [CustomerController::class, 'show']);
+$router->get('/customers/@id/edit', [CustomerController::class, 'edit']);
+$router->post('/customers/@id', [CustomerController::class, 'update']);
+$router->post('/customers/@id/delete', [CustomerController::class, 'delete']);
+
+    // Routes Catégories
+    $router->get('/categories', [CategoryController::class, 'index']);
+    $router->get('/categories/create', [CategoryController::class, 'create']);
+    $router->post('/categories', [CategoryController::class, 'store']);
+    $router->get('/categories/@id:[0-9]+', [CategoryController::class, 'show']);
+    $router->get('/categories/@id:[0-9]+/edit', [CategoryController::class, 'edit']);
+    $router->post('/categories/@id:[0-9]+', [CategoryController::class, 'update']);
+    $router->post('/categories/@id:[0-9]+/delete', [CategoryController::class, 'destroy']);
+

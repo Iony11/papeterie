@@ -21,3 +21,15 @@ INSERT INTO users (name, email, password, role) VALUES
 
 
 --mdp :password123 (pour tous les role)
+
+-- =========================================================
+-- Données de test : Catégories
+-- =========================================================
+DELETE FROM categories;
+
+INSERT INTO categories (name, description) VALUES
+('Cahiers et Papier', 'Cahiers, blocs-notes, ramettes A4, etc.'),
+('Stylos et Crayons', 'Stylos à bille, crayons de couleur, feutres, etc.'),
+('Fournitures de bureau', 'Agrafeuses, perforateurs, trombones, etc.'),
+('Sacs et Cartables', 'Sacs à dos, trousses, cartables scolaires.'),
+('Matériel de dessin', 'Règles, compas, équerres, pinceaux.');
