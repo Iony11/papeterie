@@ -1,20 +1,9 @@
-{% extends "layouts/base.twig" %}
-
-{% block content %}
-<h1>{{ title }}</h1>
-
-<form action="{{ action }}" method="POST" class="form">
-    <div class="field">
-        <label for="name">Nom de la catégorie *</label>
-        <input type="text" id="name" name="name" value="{{ category ? category.name : '' }}" required>
-    </div>
-
-    <div class="field">
-        <label for="description">Description</label>
-        <textarea id="description" name="description">{{ category ? category.description : '' }}</textarea>
-    </div>
-
-    <button type="submit" class="btn btn-primary">Enregistrer</button>
-    <a href="/categories" class="btn">Annuler</a>
-</form>
+{% extends 'layout.twig' %}
+{% block title %}{{ title }}{% endblock %}
+{% block body %}
+<div class="page-head"><div><p class="eyebrow">Catalogue</p><h1>{{ title }}</h1><p class="subtitle">Une bonne organisation commence par des catégories claires.</p></div><a class="btn" href="{{ base_url }}categories">← Toutes les catégories</a></div>
+<section class="panel"><div class="panel-head"><h2>Informations de la catégorie</h2></div><form action="{{ base_url }}{{ action|trim('/') }}" method="POST" class="form"><div class="form-grid">
+<div class="field full"><label for="name">Nom de la catégorie <span class="required">*</span></label><input id="name" type="text" name="name" value="{{ category ? category.name : '' }}" placeholder="Ex. Cahiers et carnets" required></div>
+<div class="field full"><label for="description">Description</label><textarea id="description" name="description" placeholder="Décrivez brièvement cette catégorie">{{ category ? category.description : '' }}</textarea></div>
+</div><div class="form-actions"><button class="primary" type="submit">Enregistrer la catégorie</button><a class="btn" href="{{ base_url }}categories">Annuler</a></div></form></section>
 {% endblock %}

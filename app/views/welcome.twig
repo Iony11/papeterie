@@ -1,25 +1,24 @@
 {% extends 'layout.twig' %}
-
-{% block title %}Welcome — FlightPHP Skeleton{% endblock %}
-
+{% block title %}Accueil{% endblock %}
 {% block body %}
-<div class="card">
-    <h1>Welcome to FlightPHP</h1>
-    {% if message %}
-        <p>{{ message }}</p>
-    {% endif %}
-    <p class="muted">
-        Environment: <code>{{ env }}</code>
-        · Debug: <code>{{ debug ? 'on' : 'off' }}</code>
-    </p>
+<div class="welcome">
+    <section class="hero">
+        <p class="eyebrow">Bienvenue dans votre boutique</p>
+        <h1>Tout pour une papeterie bien organisée.</h1>
+        <p>Retrouvez au même endroit les informations de vos clients et le classement de vos produits.</p>
+        <a class="btn" href="{{ base_url }}customers">Gérer les clients <span aria-hidden="true">→</span></a>
+    </section>
+    <section class="panel quick-card">
+        <div><p class="eyebrow">Accès rapide</p><h2>Que souhaitez-vous faire ?</h2><p class="muted">Accédez directement aux espaces de gestion.</p></div>
+        <div class="quick-links">
+            <a class="quick-link" href="{{ base_url }}customers"><span>Répertoire clients</span><span>↗</span></a>
+            <a class="quick-link" href="{{ base_url }}categories"><span>Catégories produits</span><span>↗</span></a>
+            <a class="quick-link" href="{{ base_url }}posts"><span>Articles</span><span>↗</span></a>
+        </div>
+    </section>
 </div>
-<div class="card">
-    <h2>Next steps</h2>
-    <ol>
-        <li>Read <code>AGENTS.md</code> for AI-friendly project rules</li>
-        <li>Run <code>php runway migrate</code> to create the sample posts table</li>
-        <li>Open <a href="{{ base_url }}posts">/posts</a> for the ActiveRecord example</li>
-        <li>Add a route in <code>app/config/routes.php</code> and a controller under <code>App\Controller</code></li>
-    </ol>
-</div>
+<section class="panel home-summary">
+    <p class="eyebrow">MadaPapeterie</p><h2>Un espace clair pour votre activité</h2>
+    <p class="muted">Consultez et mettez à jour vos données en quelques gestes. Choisissez une rubrique dans le menu pour commencer.</p>
+</section>
 {% endblock %}

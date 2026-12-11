@@ -1,21 +1,14 @@
 {% extends 'layout.twig' %}
-
-{% block content %}
-    <h1>Ajouter un client</h1>
-    {% if errors %}
-        <ul style="color: red;">
-            {% for field, message in errors %}
-                <li>{{ message }}</li>
-            {% endfor %}
-        </ul>
-    {% endif %}
-    <form action="/customers" method="POST">
-        <label>Nom : <input type="text" name="name" value="{{ data.name ?? '' }}" required></label><br>
-        <label>Email : <input type="email" name="email" value="{{ data.email ?? '' }}" required></label><br>
-        <label>Téléphone : <input type="text" name="phone" value="{{ data.phone ?? '' }}" required></label><br>
-        <label>Adresse : <input type="text" name="address" value="{{ data.address ?? '' }}"></label><br>
-        <label>Ville : <input type="text" name="city" value="{{ data.city ?? '' }}"></label><br>
-        <button type="submit">Enregistrer</button>
-    </form>
-    <a href="/customers">Retour à la liste</a>
+{% block title %}Nouveau client{% endblock %}
+{% block body %}
+<div class="page-head"><div><p class="eyebrow">Répertoire clients</p><h1>Ajouter un client</h1><p class="subtitle">Enregistrez les coordonnées d'un nouveau contact.</p></div></div>
+<section class="panel"><div class="panel-head"><h2>Informations du client</h2><span class="muted"><span class="required">*</span> Champs obligatoires</span></div>
+{% if errors %}<ul class="error-list">{% for field, message in errors %}<li>{{ message }}</li>{% endfor %}</ul>{% endif %}
+<form action="{{ base_url }}customers" method="POST" class="form"><div class="form-grid">
+<div class="field"><label for="name">Nom complet <span class="required">*</span></label><input id="name" type="text" name="name" value="{{ data.name ?? '' }}" placeholder="Ex. Rakoto Andry" required></div>
+<div class="field"><label for="email">Adresse e-mail <span class="required">*</span></label><input id="email" type="email" name="email" value="{{ data.email ?? '' }}" placeholder="nom@exemple.mg" required></div>
+<div class="field"><label for="phone">Téléphone <span class="required">*</span></label><input id="phone" type="tel" name="phone" value="{{ data.phone ?? '' }}" placeholder="034 00 000 00" required></div>
+<div class="field"><label for="city">Ville</label><input id="city" type="text" name="city" value="{{ data.city ?? '' }}" placeholder="Antananarivo"></div>
+<div class="field full"><label for="address">Adresse</label><input id="address" type="text" name="address" value="{{ data.address ?? '' }}" placeholder="Quartier, rue, numéro"></div>
+</div><div class="form-actions"><button class="primary" type="submit">Enregistrer le client</button><a class="btn" href="{{ base_url }}customers">Annuler</a></div></form></section>
 {% endblock %}

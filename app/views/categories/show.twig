@@ -1,0 +1,6 @@
+{% extends 'layout.twig' %}
+{% block title %}{{ category.name }} · Catégorie{% endblock %}
+{% block body %}
+<div class="page-head"><div><p class="eyebrow">Catalogue · Catégorie #{{ category.id }}</p><h1>{{ category.name }}</h1><p class="subtitle">Détails de la catégorie.</p></div><div class="actions"><a class="btn" href="{{ base_url }}categories">← Toutes les catégories</a><a class="btn btn-primary" href="{{ base_url }}categories/{{ category.id }}/edit">Modifier</a></div></div>
+<section class="panel"><div class="panel-head"><h2>Informations</h2><span class="id-tag">Catégorie #{{ category.id }}</span></div><div class="detail-item"><span>Nom</span><strong>{{ category.name }}</strong></div><div class="detail-item"><span>Description</span><strong>{{ category.description ?: 'Aucune description' }}</strong></div></section>
+{% endblock %}

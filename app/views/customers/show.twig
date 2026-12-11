@@ -1,15 +1,7 @@
 {% extends 'layout.twig' %}
-
-{% block content %}
-    <h1>Détails du client</h1>
-    <p><strong>ID :</strong> {{ customer.id }}</p>
-    <p><strong>Nom :</strong> {{ customer.name }}</p>
-    <p><strong>Email :</strong> {{ customer.email }}</p>
-    <p><strong>Téléphone :</strong> {{ customer.phone }}</p>
-    <p><strong>Adresse :</strong> {{ customer.address }}</p>
-    <p><strong>Ville :</strong> {{ customer.city }}</p>
-    <p><strong>Créé le :</strong> {{ customer.created_at }}</p>
-    <p><strong>Modifié le :</strong> {{ customer.updated_at }}</p>
-    <a href="/customers/{{ customer.id }}/edit">Modifier</a> |
-    <a href="/customers">Retour à la liste</a>
+{% block title %}Fiche client · {{ customer.name }}{% endblock %}
+{% block body %}
+<div class="page-head"><div><p class="eyebrow">Répertoire clients · #{{ customer.id }}</p><h1>Fiche client</h1><p class="subtitle">Coordonnées et informations de suivi.</p></div><div class="actions"><a class="btn" href="{{ base_url }}customers">← Tous les clients</a><a class="btn btn-primary" href="{{ base_url }}customers/{{ customer.id }}/edit">Modifier</a></div></div>
+<section class="panel"><div class="panel-head"><div><p class="eyebrow">Contact</p><h2>{{ customer.name }}</h2></div><span class="id-tag">Client #{{ customer.id }}</span></div>
+<div class="detail-grid"><div class="detail-item"><span>Adresse e-mail</span><strong>{{ customer.email ?: '—' }}</strong></div><div class="detail-item"><span>Téléphone</span><strong>{{ customer.phone ?: '—' }}</strong></div><div class="detail-item"><span>Adresse</span><strong>{{ customer.address ?: '—' }}</strong></div><div class="detail-item"><span>Ville</span><strong>{{ customer.city ?: '—' }}</strong></div><div class="detail-item"><span>Créé le</span><strong>{{ customer.created_at ?: '—' }}</strong></div><div class="detail-item"><span>Dernière mise à jour</span><strong>{{ customer.updated_at ?: '—' }}</strong></div></div></section>
 {% endblock %}

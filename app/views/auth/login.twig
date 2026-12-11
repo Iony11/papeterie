@@ -1,13 +1,15 @@
 {% extends 'layout.twig' %}
-
-{% block content %}
-    <h1>Connexion</h1>
-    {% if error %}
-        <p style="color: red;">{{ error }}</p>
-    {% endif %}
-    <form action="/login" method="POST">
-        <label>Email : <input type="email" name="email" required></label><br>
-        <label>Mot de passe : <input type="password" name="password" required></label><br>
-        <button type="submit">Se connecter</button>
-    </form>
+{% block title %}Connexion{% endblock %}
+{% block body %}
+<section class="auth-wrap">
+    <div class="auth-brand"><span class="brand-mark">✳</span><p class="eyebrow">Espace sécurisé</p><h1>Bon retour</h1><p class="subtitle">Connectez-vous à votre espace MadaPapeterie.</p></div>
+    <div class="panel">
+        {% if error %}<p class="error-list">{{ error }}</p>{% endif %}
+        <form action="{{ base_url }}login" method="POST" class="form">
+            <div class="field"><label for="email">Adresse e-mail</label><input id="email" type="email" name="email" autocomplete="username" placeholder="nom@exemple.mg" required></div>
+            <div class="field"><label for="password">Mot de passe</label><input id="password" type="password" name="password" autocomplete="current-password" placeholder="Votre mot de passe" required></div>
+            <div class="form-actions"><button class="primary" type="submit">Se connecter</button></div>
+        </form>
+    </div>
+</section>
 {% endblock %}

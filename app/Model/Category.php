@@ -2,17 +2,15 @@
 
 namespace App\Model;
 
-use App\Utils\DatabaseFactory; // On utilise la factory de ton projet
 use flight\database\SimplePdo;
 
 class Category
 {
     private SimplePdo $db;
 
-    public function __construct()
+    public function __construct(SimplePdo $db)
     {
-        // Ton projet utilise une DatabaseFactory pour obtenir la connexion PDO
-        $this->db = DatabaseFactory::get(); 
+        $this->db = $db;
     }
 
     public function all(): array

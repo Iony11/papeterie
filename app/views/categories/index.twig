@@ -1,34 +1,9 @@
-{% extends "layouts/base.twig" %}
-
-{% block content %}
-<h1>Gestion des Catégories</h1>
-<a href="/categories/create" class="btn btn-primary">+ Nouvelle Catégorie</a>
-
-<table class="table">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Nom</th>
-            <th>Description</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        {% for category in categories %}
-        <tr>
-            <td>{{ category.id }}</td>
-            <td><a href="/categories/{{ category.id }}">{{ category.name }}</a></td>
-            <td>{{ category.description }}</td>
-            <td>
-                <a href="/categories/{{ category.id }}/edit">Modifier</a>
-                <form action="/categories/{{ category.id }}/delete" method="POST" style="display:inline;">
-                    <button type="submit" onclick="return confirm('Supprimer cette catégorie ?')">Supprimer</button>
-                </form>
-            </td>
-        </tr>
-        {% else %}
-        <tr><td colspan="4">Aucune catégorie enregistrée.</td></tr>
-        {% endfor %}
-    </tbody>
-</table>
+{% extends 'layout.twig' %}
+{% block title %}Catégories{% endblock %}
+{% block body %}
+<div class="page-head"><div><p class="eyebrow">Catalogue</p><h1>Catégories</h1><p class="subtitle">Classez les articles pour les retrouver facilement.</p></div><a class="btn btn-primary" href="{{ base_url }}categories/create">＋ Nouvelle catégorie</a></div>
+<section class="panel"><div class="panel-head"><h2>Catégories enregistrées</h2><span class="muted">{{ categories|length }} catégorie(s)</span></div><div class="table-wrap"><table><thead><tr><th>Référence</th><th>Nom</th><th>Description</th><th>Actions</th></tr></thead><tbody>
+{% for category in categories %}<tr><td><span class="id-tag">#{{ category.id }}</span></td><td><strong><a href="{{ base_url }}categories/{{ category.id }}">{{ category.name }}</a></strong></td><td>{{ category.description ?: '—' }}</td><td><div class="actions"><a class="btn btn-sm" href="{{ base_url }}categories/{{ category.id }}">Voir</a><a class="btn btn-sm" href="{{ base_url }}categories/{{ category.id }}/edit">Modifier</a><form action="{{ base_url }}categories/{{ category.id }}/delete" method="POST"><button class="btn-sm btn-danger" type="submit" onclick="return confirm('Supprimer cette catégorie ?')">Supprimer</button></form></div></td></tr>
+{% else %}<tr><td colspan="4"><div class="empty"><div class="empty-mark">▤</div><strong>Aucune catégorie enregistrée</strong><div>Créez une catégorie pour organiser votre catalogue.</div></div></td></tr>{% endfor %}
+</tbody></table></div></section>
 {% endblock %}
