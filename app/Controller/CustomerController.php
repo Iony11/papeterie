@@ -13,14 +13,34 @@ class CustomerController
         $this->app = $app;
     }
 
-    // Liste des clients
-    public function index()
+        // Liste des clients avec pagination
+        // Liste des clients avec pagination
+      public function index()
     {
-        $customerModel = new Customer($this->app->db());
-        $customers = $customerModel->findAll();  // ← appel sur l'instance
-        $this->app->render('customers/index.twig', ['customers' => $customers]);
-    }
+        $db = $this->app->db();
+        
+        $limit = 10;
+        $page = isset($_GET['page']) && is_numeric($_GET['page']) && $_GET['page'] > 0 ? (int)$_GET['page'] : 1;
+        $offset = ($page - 1) * $limit;
 
+        $totalStmt = $db->query("SELECT COUNT(*) FROM customers");
+        $totalCustomers = $totalStmt->fetchColumn();
+        $totalPages = ceil($totalCustomers / $limit);
+
+        $stmt = $db->prepare("SELECT * FROM customers ORDER BY id DESC LIMIT :limit OFFSET :offset");
+        $stmt->bindValue(':limit', $limit, \PDO::PARAM_INT);
+        $stmt->bindValue(':offset', $offset, \PDO::PARAM_INT);
+        $stmt->execute();
+        
+        // On récupère un tableau associatif, pas des objets Customer
+        $customers = $stmt->fetchAll(\PDO::FETCH_ASSOC);
+
+        $this->app->render('customers/index.twig', [
+            'customers' => $customers,
+            'currentPage' => $page,
+            'totalPages' => $totalPages
+        ]);
+    }
     // Formulaire de création
     public function create()
     {

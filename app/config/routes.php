@@ -30,17 +30,28 @@ $router->group('', function (Router $router) use ($config) {
         });
     }
 }, [SecurityHeadersMiddleware::class]);
+// Route publique pour voir la liste
+$router->get('/customers', [CustomerController::class, 'index']);
 
-// Routes pour les clients
+// Routes protégées (Création, Modification, Suppression, Détail)
 $router->group('/customers', function(Router $router) {
-    // La liste est accessible à tous
-    $router->get('', [CustomerController::class, 'index']); 
-    
-    // Routes protégées
     $router->get('/create', [CustomerController::class, 'create']);
     $router->post('/', [CustomerController::class, 'store']);
     $router->get('/@id:[0-9]+', [CustomerController::class, 'show']);
     $router->get('/@id:[0-9]+/edit', [CustomerController::class, 'edit']);
     $router->post('/@id:[0-9]+', [CustomerController::class, 'update']);
     $router->post('/@id:[0-9]+/delete', [CustomerController::class, 'delete']);
-}, [AuthMiddleware::class]); // <-- La correction est ici : on passe le middleware en 3ème argument
+}, [AuthMiddleware::class]);
+// // Routes pour les clients
+// $router->group('/customers', function(Router $router) {
+//     // La liste est accessible à tous
+//     $router->get('', [CustomerController::class, 'index']); 
+    
+//     // Routes protégées
+//     $router->get('/create', [CustomerController::class, 'create']);
+//     $router->post('/', [CustomerController::class, 'store']);
+//     $router->get('/@id:[0-9]+', [CustomerController::class, 'show']);
+//     $router->get('/@id:[0-9]+/edit', [CustomerController::class, 'edit']);
+//     $router->post('/@id:[0-9]+', [CustomerController::class, 'update']);
+//     $router->post('/@id:[0-9]+/delete', [CustomerController::class, 'delete']);
+// }, [AuthMiddleware::class]); // <-- La correction est ici : on passe le middleware en 3ème argument

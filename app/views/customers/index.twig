@@ -3,7 +3,8 @@
 {% block content %}
     <h1>Liste des clients</h1>
     <a href="/customers/create">Ajouter un client</a>
-    <table border="1">
+    
+    <table border="1" style="width: 100%; text-align: left; margin-top: 10px;">
         <thead>
             <tr>
                 <th>ID</th>
@@ -23,10 +24,10 @@
                     <td>{{ customer.phone }}</td>
                     <td>{{ customer.city }}</td>
                     <td>
-                        <a href="/customers/{{ customer.id }}">Voir</a>
-                        <a href="/customers/{{ customer.id }}/edit">Modifier</a>
+                        <a href="/customers/{{ customer.id }}">Voir</a> |
+                        <a href="/customers/{{ customer.id }}/edit">Modifier</a> |
                         <form action="/customers/{{ customer.id }}/delete" method="POST" style="display:inline;">
-                            <button type="submit" onclick="return confirm('Supprimer ce client ?');">Supprimer</button>
+                            <button type="submit" onclick="return confirm('Supprimer ce client ?');" style="background:none; border:none; color:red; cursor:pointer; text-decoration:underline;">Supprimer</button>
                         </form>
                     </td>
                 </tr>
@@ -35,4 +36,21 @@
             {% endfor %}
         </tbody>
     </table>
+
+    {# Barre de pagination #}
+    <div style="margin-top: 20px; display: flex; gap: 10px; align-items: center;">
+        {% if currentPage > 1 %}
+            <a href="/customers?page={{ currentPage - 1 }}">« Précédent</a>
+        {% else %}
+            <span style="color: grey;">« Précédent</span>
+        {% endif %}
+
+        <span>Page <strong>{{ currentPage }}</strong> sur {{ totalPages > 0 ? totalPages : 1 }}</span>
+
+        {% if currentPage < totalPages %}
+            <a href="/customers?page={{ currentPage + 1 }}">Suivant »</a>
+        {% else %}
+            <span style="color: grey;">Suivant »</span>
+        {% endif %}
+    </div>
 {% endblock %}
