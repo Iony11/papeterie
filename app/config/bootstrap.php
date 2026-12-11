@@ -77,7 +77,9 @@ $app->set('csp_nonce', $nonce);
 
 // Expose project root for commands/services that need filesystem paths
 $app->set('app.project_root', $projectRoot);
-
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 // Services: Tracy, DB, Twig, Session, Dice + container handler
 require __DIR__ . $ds . 'services.php';
 

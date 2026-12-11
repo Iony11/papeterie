@@ -16,6 +16,7 @@ use flight\net\Router;
 use App\Controller\CustomerController;
 
 use App\Middleware\AuthMiddleware;
+use App\Controller\AuthController;
 
 use App\Controller\CategoryController;
 
@@ -47,6 +48,12 @@ $router->group('/customers', function(Router $router) {
     $router->post('/@id:[0-9]+', [CustomerController::class, 'update']);
     $router->post('/@id:[0-9]+/delete', [CustomerController::class, 'delete']);
 }, [AuthMiddleware::class]);
+
+
+
+$router->get('/login', [AuthController::class, 'login']);
+$router->post('/login', [AuthController::class, 'authenticate']);
+$router->get('/logout', [AuthController::class, 'logout']);
 // // Routes pour les clients
 // $router->group('/customers', function(Router $router) {
 //     // La liste est accessible à tous
