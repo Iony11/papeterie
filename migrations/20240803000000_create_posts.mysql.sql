@@ -9,6 +9,6 @@ CREATE TABLE IF NOT EXISTS `posts` (
     PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-INSERT INTO `posts` (`title`, `content`, `created_at`, `updated_at`) VALUES
-    ('Hello Flight', 'Your first post from the skeleton migration.', NOW(), NOW()),
-    ('Build something great', 'Inject SimplePdo, use ActiveRecord, render with Twig.', NOW(), NOW());
+INSERT INTO `posts` (`title`, `content`, `created_at`) VALUES
+    ('Hello Flight', 'Your first post from the skeleton migration.', NOW()),
+    ('Build something great', 'Inject SimplePdo, use ActiveRecord, render with Twig.', NOW());

@@ -1,0 +1,10 @@
+{% extends 'layout.twig' %}
+{% block title %}Corbeille{% endblock %}
+{% block body %}
+<div class="page-head"><div><p class="eyebrow">Gestion des données</p><h1>Corbeille</h1><p class="subtitle">Les éléments supprimés sont conservés jusqu’à leur restauration ou suppression définitive.</p></div></div>
+<section class="panel"><div class="panel-head"><h2>Éléments supprimés</h2><span class="muted">{{ items|length }} élément(s)</span></div>
+<div class="table-wrap"><table><thead><tr><th>Élément</th><th>Type</th><th>Supprimé le</th><th>Actions</th></tr></thead><tbody>
+{% for item in items %}<tr><td><strong>{{ item.name }}</strong><span class="id-tag">#{{ item.id }}</span></td><td>{{ item.type|capitalize }}</td><td>{{ item.deleted_at }}</td><td><div class="actions"><form action="{{ base_url }}trash/{{ item.entity_type }}/{{ item.id }}/restore" method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn-sm" type="submit">Restaurer</button></form>{% if user_role == 'administrateur' %}<form action="{{ base_url }}trash/{{ item.entity_type }}/{{ item.id }}/delete" method="POST"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="btn-sm btn-danger" type="submit" onclick="return confirm('Cette suppression sera définitive. Continuer ?')">Supprimer définitivement</button></form>{% endif %}</div></td></tr>
+{% else %}<tr><td colspan="4"><div class="empty"><div class="empty-mark">♧</div><strong>La corbeille est vide</strong><div>Les éléments supprimés apparaîtront ici.</div></div></td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}

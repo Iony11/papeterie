@@ -8,6 +8,6 @@ CREATE TABLE IF NOT EXISTS posts (
     updated_at TEXT
 );
 
-INSERT INTO posts (title, content, created_at, updated_at) VALUES
-    ('Hello Flight', 'Your first post from the skeleton migration.', datetime('now'), datetime('now')),
-    ('Build something great', 'Inject SimplePdo, use ActiveRecord, render with Twig.', datetime('now'), datetime('now'));
+INSERT INTO posts (title, content, created_at) VALUES
+    ('Hello Flight', 'Your first post from the skeleton migration.', datetime('now')),
+    ('Build something great', 'Inject SimplePdo, use ActiveRecord, render with Twig.', datetime('now'));

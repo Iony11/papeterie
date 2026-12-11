@@ -1,64 +1,66 @@
 <?php
+
+declare(strict_types=1);
+
 namespace App\Controller;
 
+use flight\database\SimplePdo;
 use flight\Engine;
-use App\Model\User;
+use flight\Session;
+use PDO;
 
 class AuthController
 {
-    protected Engine $app;
+    private Engine $app;
+    private SimplePdo $db;
+    private Session $session;
 
-    public function __construct(Engine $app)
+    public function __construct(Engine $app, SimplePdo $db, Session $session)
     {
         $this->app = $app;
+        $this->db = $db;
+        $this->session = $session;
     }
 
-    // Afficher le formulaire de connexion
-    public function login()
+    public function login(): void
     {
-        // Si l'utilisateur est déjà connecté, on le redirige vers les clients
-        if (isset($_SESSION['user_id'])) {
+        if (is_numeric($this->session->get('user_id'))) {
             $this->app->redirect('/customers');
+            return;
         }
-        $this->app->render('auth/login.twig');
+
+        $this->app->render('auth/login');
     }
 
-    // Traiter la soumission du formulaire
-     // Traiter la soumission du formulaire
-        public function authenticate()
+    public function authenticate(): void
     {
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
-        }
+        $data = $this->app->request()->data;
+        $email = trim((string) ($data['email'] ?? ''));
+        $password = (string) ($data['password'] ?? '');
+        $user = $this->db->runQuery(
+            'SELECT id, name, email, password, role FROM users WHERE email = ?',
+            [$email]
+        )->fetch(PDO::FETCH_ASSOC);
 
-        $email = $_POST['email'] ?? '';
-        $password = $_POST['password'] ?? '';
-
-        $db = $this->app->db();
-        $stmt = $db->prepare("SELECT * FROM users WHERE email = :email");
-        $stmt->execute(['email' => $email]);
-        $user = $stmt->fetch(\PDO::FETCH_OBJ);
-
-        if ($user && !empty($user->password) && password_verify($password, $user->password)) {
-            $_SESSION['user_id'] = $user->id;
-            $_SESSION['user_name'] = $user->name;
-            $_SESSION['user_role'] = $user->role;
-
-            // Pour être sûr que la session est sauvegardée avant la redirection
-            session_write_close(); 
+        if (is_array($user) && password_verify($password, (string) $user['password'])) {
+            $this->session->regenerate(true);
+            $this->session->set('user_id', (int) $user['id']);
+            $this->session->set('user_name', (string) $user['name']);
+            $this->session->set('user_role', (string) $user['role']);
             $this->app->redirect('/customers');
-        } else {
-            $this->app->render('auth/login.twig', ['error' => 'Email ou mot de passe incorrect.']);
+            return;
         }
+
+        $this->app->render('auth/login', ['error' => 'Email ou mot de passe incorrect.']);
     }
 
-    // Déconnexion
-    public function logout()
+    public function logout(): void
     {
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
-        }
-        session_destroy();
+        $this->session->delete('user_id');
+        $this->session->delete('user_name');
+        $this->session->delete('user_role');
+        $this->session->delete('language');
+        $this->session->regenerate(true);
         $this->app->redirect('/login');
     }
 }

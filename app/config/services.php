@@ -4,7 +4,7 @@
  * Services + Dice DI wiring.
  *
  * Bootstrap (web) provides:
- *   @var \flight\Engine<object> $app
+ *   @var \flight\Engine $app
  *   @var \App\Utils\Config      $config
  *   @var string                 $projectRoot
  *   @var string                 $ds
@@ -108,6 +108,20 @@ if (PHP_SAPI === 'cli') {
     $sessionOptions['start_session'] = false;
 }
 $session = new Session($sessionOptions);
+
+$language = (string) $session->get('language', 'fr');
+$userId = $session->get('user_id');
+if (is_numeric($userId) && $db instanceof SimplePdo) {
+    $preference = $db->runQuery(
+        'SELECT language FROM user_preferences WHERE user_id = ?',
+        [(int) $userId]
+    )->fetch(\PDO::FETCH_ASSOC);
+    if (is_array($preference) && isset($preference['language'])) {
+        $language = (string) $preference['language'];
+        $session->set('language', $language);
+    }
+}
+$twig->addGlobal('language', $language === 'en' ? 'en' : 'fr');
 
 // ---------------------------------------------------------------------------
 // Dice + Engine substitutions (required — see Flight DI docs)

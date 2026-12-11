@@ -1,0 +1,12 @@
+{% extends 'layout.twig' %}
+{% block title %}{{ language == 'en' ? 'Preferences' : 'Préférences' }}{% endblock %}
+{% block body %}
+<div class="page-head"><div><p class="eyebrow">{{ language == 'en' ? 'Your account' : 'Votre compte' }}</p><h1>{{ language == 'en' ? 'Preferences' : 'Préférences' }}</h1><p class="subtitle">{{ language == 'en' ? 'These settings are saved to your account.' : 'Ces réglages sont enregistrés sur votre compte.' }}</p></div></div>
+<section class="panel"><div class="panel-head"><h2>{{ language == 'en' ? 'Language and notifications' : 'Langue et notifications' }}</h2></div>
+{% if saved %}<p class="success-message" role="status">{{ language == 'en' ? 'Your preferences have been saved.' : 'Vos préférences ont été enregistrées.' }}</p>{% endif %}
+<form action="{{ base_url }}preferences" method="POST" class="form"><input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+<div class="field"><label for="language">{{ language == 'en' ? 'Interface language' : 'Langue de l’interface' }}</label><select id="language" name="language"><option value="fr" {{ preferences.language == 'fr' ? 'selected' : '' }}>Français</option><option value="en" {{ preferences.language == 'en' ? 'selected' : '' }}>English</option></select><small class="muted">{{ language == 'en' ? 'Main workspace labels are available in French and English.' : 'Les libellés principaux de l’espace sont disponibles en français et en anglais.' }}</small></div>
+<div class="field preference-toggle"><label for="notifications_enabled">{{ language == 'en' ? 'Notifications' : 'Notifications' }}</label><div><input id="notifications_enabled" type="checkbox" name="notifications_enabled" value="1" {{ preferences.notifications_enabled ? 'checked' : '' }}><label for="notifications_enabled">{{ language == 'en' ? 'Show in-app alerts and notifications' : 'Recevoir les alertes et notifications dans l’application' }}</label></div></div>
+<div class="form-actions"><button class="primary" type="submit">{{ language == 'en' ? 'Save my preferences' : 'Enregistrer mes préférences' }}</button></div>
+</form></section>
+{% endblock %}

@@ -259,6 +259,26 @@ Hand-written and AI-generated code should look the same: one controller style, o
 
 ---
 
+## MadaPapeterie — Niveau 3, partie 2
+
+Après avoir récupéré le projet, applique les migrations avec `php runway migrate`. La migration ajoute la corbeille des clients et catégories, les préférences par utilisateur, le journal des opérations de corbeille et les jetons anti-doublon des formulaires.
+
+Pour une base locale neuve, charge les données de démonstration une seule fois avec `sqlite3 madapapeterie.db < migrations/seed.sql`. Ce script remplace les lignes clients, utilisateurs et catégories : ne le relance pas sur une base contenant des données à conserver. Le compte administrateur de démonstration est `admin@madapapeterie.mg` / `password`.
+
+### Fonctions disponibles
+
+- Les suppressions de clients et catégories sont logiques. Les utilisateurs du personnel peuvent restaurer un élément ; seule l’administration peut le supprimer définitivement.
+- Les restaurations et suppressions définitives sont inscrites dans `audit_logs`. La corbeille ne se vide pas automatiquement afin d’éviter une perte de données non souhaitée.
+- Les préférences `/preferences` enregistrent la langue (français ou anglais) et l’activation des notifications sur le compte. Les libellés partagés de navigation et de préférences sont traduits.
+- Les formulaires POST affichent l’état de connexion, conservent les champs pendant une erreur réseau et permettent un nouvel essai. Les créations de clients et catégories utilisent un jeton unique pour éviter de créer un doublon si la réponse réseau est perdue.
+
+### Limites connues
+
+- Le schéma actuel ne contient pas de produits, de niveaux de stock, de commandes ni de tableau de bord métier. Les alertes de stock bas et de commandes en retard ne peuvent donc pas être calculées ou reliées à des listes filtrées.
+- Le schéma ne contient pas de données enfants liées aux clients ou catégories ; la restauration ne restaure donc que l’élément supprimé.
+- La préférence de notifications est enregistrée, mais les alertes métier ne sont pas encore disponibles.
+- Les prérequis de la partie 1 (réinitialisation du mot de passe, vérification e-mail, journal complet, historique des statuts de commande) restent à réaliser.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

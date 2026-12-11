@@ -101,8 +101,8 @@ class MigrateCommand extends AbstractBaseCommand
     /**
      * Pick migration files for the active driver.
      *
-     * - sqlite (default): *.sql excluding *.mysql.sql
-     * - mysql: *.mysql.sql only
+     * - sqlite (default): timestamped *.sql files excluding *.mysql.sql
+     * - mysql: timestamped *.mysql.sql files only
      *
      * @return array<int,string> Absolute paths, sorted
      */
@@ -120,14 +120,14 @@ class MigrateCommand extends AbstractBaseCommand
             $isMysql = self::isMysqlMigrationName($name);
 
             if ($driver === 'mysql') {
-                if ($isMysql) {
+                if ($isMysql && preg_match('/^\d{14}_.+\.mysql\.sql$/', $name) === 1) {
                     $files[] = $file;
                 }
                 continue;
             }
 
-            // sqlite and any other non-mysql default: plain .sql only
-            if (!$isMysql) {
+            // Standalone schema.sql and seed.sql are intentionally not migrations.
+            if (!$isMysql && preg_match('/^\d{14}_.+\.sql$/', $name) === 1) {
                 $files[] = $file;
             }
         }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="{{ language|default('fr') }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
     <style nonce="{{ csp_nonce }}">
         :root{--ink:#202b27;--muted:#758078;--paper:#f7f5f0;--surface:#fff;--line:#e8e8df;--green:#315b49;--green-dark:#234638;--mint:#e9f1eb;--gold:#d4a65a;--red:#a9483f;--shadow:0 12px 36px rgba(34,48,39,.06)}
         *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--green);text-decoration:none}a:hover{color:var(--green-dark)}button,input,textarea{font:inherit}.shell{min-height:100vh}.topbar{height:76px;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);display:flex;align-items:center;position:sticky;top:0;z-index:5}.nav-wrap{width:min(1160px,calc(100% - 40px));margin:auto;display:flex;align-items:center;gap:34px}.brand{display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:750;font-size:17px;letter-spacing:-.03em}.brand-mark{height:38px;width:38px;border-radius:12px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:19px;box-shadow:0 5px 12px #315b4933}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:600;letter-spacing:.11em;text-transform:uppercase}.nav{display:flex;align-items:center;gap:7px;flex:1}.nav a{padding:9px 13px;border-radius:9px;color:#637068;font-size:14px;font-weight:600}.nav a:hover,.nav a.active{background:var(--mint);color:var(--green)}.nav-note{font-size:12px;color:var(--muted)}main{width:min(1160px,calc(100% - 40px));margin:40px auto 76px}.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;margin-bottom:25px}.eyebrow{color:#829087;text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:750;margin:0 0 8px}.page-head h1,h1{font-size:clamp(28px,4vw,36px);line-height:1.15;letter-spacing:-.045em;margin:0;font-weight:750}.subtitle{margin:9px 0 0;color:var(--muted)}.panel,.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:25px}.panel + .panel,.card + .card{margin-top:18px}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}.panel-head h2,.card h2{font-size:17px;margin:0;letter-spacing:-.02em}.btn,button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:10px 15px;font-weight:650;font-size:13px;cursor:pointer;transition:.15s ease}.btn:hover,button:hover{transform:translateY(-1px);border-color:#c9d4cb}.btn-primary,button.primary{background:var(--green);border-color:var(--green);color:#fff}.btn-primary:hover,button.primary:hover{background:var(--green-dark);color:#fff}.btn-danger,.link-danger{color:var(--red)}.btn-sm{padding:7px 10px;font-size:12px}.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left}th{color:#849087;text-transform:uppercase;font-size:10px;letter-spacing:.1em;font-weight:750;padding:11px 13px;border-bottom:1px solid var(--line)}td{padding:14px 13px;border-bottom:1px solid #f0f0eb;color:#56635b;font-size:13px}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#fbfcfa}td strong,.primary-text{color:var(--ink);font-weight:650}.id-tag{display:inline-flex;padding:4px 8px;border-radius:6px;background:#f2f3ef;color:#78827b;font-size:11px;font-weight:650}.empty{padding:42px 20px;text-align:center;color:var(--muted)}.empty-mark{font-size:28px;margin-bottom:8px}.form{max-width:760px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:19px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#4c5a51}.field input,.field textarea{width:100%;border:1px solid #dfe3dc;border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field textarea:focus{border-color:#789985;box-shadow:0 0 0 3px #315b491c}.field textarea{min-height:115px;resize:vertical}.required{color:var(--red)}.form-actions{display:flex;gap:9px;margin-top:23px;padding-top:20px;border-top:1px solid var(--line)}.error-list{margin:0 0 18px;padding:13px 16px 13px 34px;border-radius:10px;background:#fff1ef;color:#9a3d35;font-size:13px}.detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}.detail-item{padding:15px 0;border-bottom:1px solid #f0f0eb}.detail-item span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:4px}.detail-item strong{font-weight:620;overflow-wrap:anywhere}.pagination{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:18px;margin-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.welcome{display:grid;grid-template-columns:1.25fr .75fr;gap:20px}.hero{min-height:290px;background:var(--green);color:#fff;position:relative;overflow:hidden;padding:38px;border-radius:18px;display:flex;flex-direction:column;justify-content:center}.hero:after{content:'✳';position:absolute;font-size:260px;color:#ffffff0d;right:14px;bottom:-110px;line-height:1}.hero h1{max-width:560px;font-size:clamp(32px,5vw,49px)}.hero p{max-width:490px;color:#d6e3d9;margin:14px 0 22px}.hero .eyebrow{color:#c3d6c9}.hero .btn{position:relative;z-index:1;width:max-content;border-color:#ffffff50;background:#ffffff12;color:#fff}.quick-card{display:flex;flex-direction:column;justify-content:space-between}.quick-card h2{font-size:20px}.quick-links{display:grid;gap:10px;margin-top:18px}.quick-link{display:flex;align-items:center;justify-content:space-between;padding:14px;border:1px solid var(--line);border-radius:11px;color:var(--ink);font-weight:650}.quick-link span:last-child{color:var(--green)}.muted{color:var(--muted)}.posts{list-style:none;padding:0;margin:0}.posts li{padding:15px 0;border-bottom:1px solid var(--line)}.posts li:last-child{border-bottom:0}.post-content{white-space:pre-wrap}.site-footer{width:min(1160px,calc(100% - 40px));margin:-45px auto 0;padding:20px 0 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#929b94;font-size:11px}
-        .auth-wrap{max-width:480px;margin:50px auto}.auth-brand{text-align:center;margin-bottom:20px}.auth-brand .brand-mark{margin:0 auto 12px}.auth-wrap .form{max-width:none}.auth-wrap .field+.field{margin-top:17px}.auth-wrap .form-actions button{width:100%}.home-summary{margin-top:20px}.post-row{margin:0}.post-meta{font-size:12px;margin-top:4px}.auth-brand .eyebrow{margin-top:12px}
+        .auth-wrap{max-width:480px;margin:50px auto}.auth-brand{text-align:center;margin-bottom:20px}.auth-brand .brand-mark{margin:0 auto 12px}.auth-wrap .form{max-width:none}.auth-wrap .field+.field{margin-top:17px}.auth-wrap .form-actions button{width:100%}.home-summary{margin-top:20px}.post-row{margin:0}.post-meta{font-size:12px;margin-top:4px}.auth-brand .eyebrow{margin-top:12px}.field select{width:100%;border:1px solid #dfe3dc;border-radius:9px;padding:11px 12px;background:#fff;color:var(--ink)}.preference-toggle{margin-top:22px}.preference-toggle>div{display:flex;align-items:center;gap:9px}.preference-toggle input{accent-color:var(--green)}.preference-toggle>div label{font-size:13px;font-weight:500}.success-message{padding:12px 15px;border-radius:9px;background:var(--mint);color:var(--green);font-weight:650;font-size:13px}.network-status{position:fixed;z-index:10;bottom:18px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 28px));padding:13px 15px;border:1px solid #e9c8a2;border-radius:12px;background:#fff8ed;color:#71502b;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}.network-status[hidden]{display:none}.network-status button{white-space:nowrap;padding:7px 11px}
         @media(max-width:700px){.topbar{height:auto;min-height:70px}.nav-wrap{width:calc(100% - 28px);gap:12px;flex-wrap:wrap;padding:12px 0}.nav{order:3;flex-basis:100%;overflow:auto}.nav a{white-space:nowrap;padding:8px 10px}.nav-note{margin-left:auto}main{width:calc(100% - 28px);margin:27px auto 60px}.page-head{align-items:flex-start;flex-direction:column}.panel,.card{padding:18px}.form-grid,.detail-grid,.welcome{grid-template-columns:1fr}.hero{padding:27px;min-height:275px}.site-footer{width:calc(100% - 28px)}.pagination{flex-wrap:wrap}.auth-wrap{margin:25px auto}}
     </style>
 </head>
@@ -18,16 +18,102 @@
         <div class="nav-wrap">
             <a class="brand" href="{{ base_url }}"><span class="brand-mark">✳</span><span>MadaPapeterie<small>gestion de boutique</small></span></a>
             <nav class="nav" aria-label="Navigation principale">
-                <a href="{{ base_url }}">Accueil</a>
-                <a href="{{ base_url }}customers">Clients</a>
-                <a href="{{ base_url }}categories">Catégories</a>
-                <a href="{{ base_url }}posts">Articles</a>
+                <a href="{{ base_url }}">{{ language == 'en' ? 'Home' : 'Accueil' }}</a>
+                <a href="{{ base_url }}customers">{{ language == 'en' ? 'Customers' : 'Clients' }}</a>
+                <a href="{{ base_url }}categories">{{ language == 'en' ? 'Categories' : 'Catégories' }}</a>
+                <a href="{{ base_url }}posts">{{ language == 'en' ? 'Articles' : 'Articles' }}</a>
+                <a href="{{ base_url }}trash">{{ language == 'en' ? 'Trash' : 'Corbeille' }}</a>
+                <a href="{{ base_url }}preferences">{{ language == 'en' ? 'Preferences' : 'Préférences' }}</a>
             </nav>
-            <span class="nav-note">Votre espace de gestion</span>
+            <span class="nav-note">{{ language == 'en' ? 'Your workspace' : 'Votre espace de gestion' }}</span>
         </div>
     </header>
     <main>{% block body %}{% endblock %}</main>
-    <footer class="site-footer"><span>MadaPapeterie · Espace de gestion</span><span>Organisez votre boutique simplement</span></footer>
+    <footer class="site-footer"><span>MadaPapeterie · {{ language == 'en' ? 'Workspace' : 'Espace de gestion' }}</span><span>{{ language == 'en' ? 'Organize your shop simply' : 'Organisez votre boutique simplement' }}</span></footer>
 </div>
+<div id="network-status" class="network-status" role="status" aria-live="polite" hidden><span id="network-message">{{ language == 'en' ? 'You are offline. Your form data is still here.' : 'Vous êtes hors ligne. Les données du formulaire sont conservées.' }}</span><button id="network-retry" type="button" hidden>{{ language == 'en' ? 'Retry' : 'Réessayer' }}</button></div>
+<script nonce="{{ csp_nonce }}">
+(() => {
+    const status = document.getElementById('network-status');
+    const message = document.getElementById('network-message');
+    const retry = document.getElementById('network-retry');
+    let retryForm = null;
+    const text = {
+        offline: {{ (language == 'en' ? 'You are offline. Your form data is still here.' : 'Vous êtes hors ligne. Les données du formulaire sont conservées.')|json_encode|raw }},
+        failed: {{ (language == 'en' ? 'The request could not reach the server. Your form data is still here.' : 'La requête n’a pas abouti. Les données du formulaire sont conservées.')|json_encode|raw }},
+        restored: {{ (language == 'en' ? 'Connection restored. You can retry your request.' : 'Connexion rétablie. Vous pouvez réessayer votre envoi.')|json_encode|raw }},
+        sending: {{ (language == 'en' ? 'Sending…' : 'Envoi en cours…')|json_encode|raw }},
+        retry: {{ (language == 'en' ? 'Retry' : 'Réessayer')|json_encode|raw }}
+    };
+    const setStatus = (value, canRetry) => {
+        message.textContent = value;
+        status.hidden = false;
+        retry.hidden = !canRetry;
+    };
+    const keyFor = form => 'madapapeterie:pending:' + form.action;
+    const requestToken = form => {
+        let field = form.querySelector('input[name="request_token"]');
+        if (!field) {
+            field = document.createElement('input');
+            field.type = 'hidden';
+            field.name = 'request_token';
+            form.appendChild(field);
+        }
+        const storageKey = keyFor(form);
+        field.value = sessionStorage.getItem(storageKey) || Array.from(crypto.getRandomValues(new Uint8Array(32)), byte => byte.toString(16).padStart(2, '0')).join('');
+        sessionStorage.setItem(storageKey, field.value);
+        return storageKey;
+    };
+    document.querySelectorAll('form').forEach(form => {
+        if (form.method !== 'post') return;
+        form.addEventListener('submit', async event => {
+            event.preventDefault();
+            const storageKey = requestToken(form);
+            if (!navigator.onLine) {
+                retryForm = form;
+                setStatus(text.offline, false);
+                return;
+            }
+            if (form.dataset.sending === '1') return;
+            form.dataset.sending = '1';
+            const submit = event.submitter || form.querySelector('button[type="submit"],input[type="submit"]');
+            if (submit) submit.disabled = true;
+            setStatus(text.sending, false);
+            try {
+                const response = await fetch(form.action, {method: 'POST', body: new FormData(form), credentials: 'same-origin', headers: {'X-Requested-With': 'XMLHttpRequest'}});
+                if (response.redirected) {
+                    sessionStorage.removeItem(storageKey);
+                    window.location.assign(response.url);
+                    return;
+                }
+                const type = response.headers.get('content-type') || '';
+                if (type.includes('text/html')) {
+                    const html = await response.text();
+                    document.open();
+                    document.write(html);
+                    document.close();
+                    return;
+                }
+                if (!response.ok) throw new Error('request failed');
+                sessionStorage.removeItem(storageKey);
+                window.location.reload();
+            } catch (_) {
+                form.dataset.sending = '0';
+                if (submit) submit.disabled = false;
+                retryForm = form;
+                setStatus(navigator.onLine ? text.failed : text.offline, navigator.onLine);
+            }
+        });
+    });
+    window.addEventListener('offline', () => setStatus(text.offline, false));
+    window.addEventListener('online', () => {
+        if (retryForm) setStatus(text.restored, true);
+        else status.hidden = true;
+    });
+    retry.addEventListener('click', () => {
+        if (retryForm && navigator.onLine) retryForm.requestSubmit();
+    });
+})();
+</script>
 </body>
 </html>

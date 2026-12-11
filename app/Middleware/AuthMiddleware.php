@@ -2,30 +2,28 @@
 namespace App\Middleware;
 
 use flight\Engine;
+use flight\Session;
 
 class AuthMiddleware
 {
     protected Engine $app;
+    private Session $session;
 
-    public function __construct(Engine $app)
+    public function __construct(Engine $app, Session $session)
     {
         $this->app = $app;
+        $this->session = $session;
     }
 
+    /** @param array<string,mixed> $params */
     public function before(array $params): void
     {
-        // La session est déjà démarrée par bootstrap.php, mais on vérifie au cas où
-        if (session_status() === PHP_SESSION_NONE) {
-            session_start();
-        }
-
-        // Vérification de la connexion
-        if (!isset($_SESSION['user_id'])) {
+        if (!is_numeric($this->session->get('user_id'))) {
             $this->app->halt(403, 'Accès refusé. Vous devez être connecté.');
+            return;
         }
 
-        // Vérification du rôle
-        $role = $_SESSION['user_role'] ?? 'visiteur';
+        $role = $this->session->get('user_role', 'visiteur');
         if ($role !== 'gestionnaire' && $role !== 'administrateur') {
             $this->app->halt(403, 'Accès refusé. Droits insuffisants.');
         }
