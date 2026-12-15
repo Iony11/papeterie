@@ -11,8 +11,7 @@ class CustomerController extends CustomerApiController
 {
     public function index(): void
     {
-        $query = $this->app->request()->query;
-        $this->listCustomers(is_array($query) ? $query : [], true);
+        $this->listCustomers($this->app->request()->query->getData(), true);
     }
 
     protected function resourceUrl(int $id): string

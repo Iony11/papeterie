@@ -20,7 +20,7 @@ INSERT INTO users (name, email, password, role) VALUES
 ('Visiteur Anonyme',   'visiteur@madapapeterie.mg',      '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'visiteur');
 
 
---mdp :password123 (pour tous les role)
+-- Demo password: password (for all roles)
 
 -- =========================================================
 -- Données de test : Catégories

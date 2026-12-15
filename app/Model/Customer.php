@@ -39,7 +39,10 @@ class Customer extends ActiveRecord
         }
         $query->orderByColumn('id', 'DESC');
         if ($limit !== null) {
-            $query->limit($limit, max(0, $offset));
+            $query->limit($limit);
+            if ($offset > 0) {
+                $query->offset($offset);
+            }
         }
 
         $rows = $query->findAll();
