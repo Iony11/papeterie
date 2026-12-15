@@ -73,8 +73,13 @@ abstract class CustomerApiController
             return;
         }
         $id = $this->customers->createFromData($data);
-        $this->app->response()->header('Location', '/api/v1/clients/' . $id);
-        $this->app->json($this->present($this->customers->findActive($id)), 201);
+        $created = $this->customers->findActive($id);
+        if ($created === null) {
+            $this->apiError('Impossible de relire le client créé', 500);
+            return;
+        }
+        $this->app->response()->header('Location', $this->resourceUrl($id));
+        $this->app->json($this->present($created), 201);
     }
 
     public function update(int $id): void
@@ -94,7 +99,12 @@ abstract class CustomerApiController
             return;
         }
         $this->customers->updateFromData($id, $data);
-        $this->app->json($this->present($this->customers->findActive($id)));
+        $updated = $this->customers->findActive($id);
+        if ($updated === null) {
+            $this->notFound();
+            return;
+        }
+        $this->app->json($this->present($updated));
     }
 
     public function delete(int $id): void
@@ -111,5 +121,10 @@ abstract class CustomerApiController
     {
         $decoded = json_decode($this->app->request()->getBody(), true);
         return is_array($decoded) ? $decoded : null;
+    }
+
+    protected function resourceUrl(int $id): string
+    {
+        return '/api/clients/' . $id;
     }
 }

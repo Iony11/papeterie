@@ -9,6 +9,8 @@
  */
 
 use App\Controller\AuthController;
+use App\Controller\Api\V1\CustomerController as CustomerApiV1Controller;
+use App\Controller\Api\V2\CustomerController as CustomerApiV2Controller;
 use App\Controller\CategoryController;
 use App\Controller\CustomerController;
 use App\Controller\HomeController;
@@ -16,6 +18,7 @@ use App\Controller\PostController;
 use App\Controller\PreferenceController;
 use App\Controller\TrashController;
 use App\Middleware\AuthenticatedMiddleware;
+use App\Middleware\ApiV1DeprecationMiddleware;
 use App\Middleware\AuthMiddleware;
 use App\Middleware\SecurityHeadersMiddleware;
 use App\Utils\DatabaseFactory;
@@ -68,5 +71,30 @@ $router->group('', function (Router $router) use ($config): void {
             $router->get('/posts', [PostController::class, 'apiIndex']);
             $router->get('/posts/@id:[0-9]+', [PostController::class, 'apiShow']);
         });
+
+        $router->group('/api/v1', function (Router $router): void {
+            $router->get('/clients', [CustomerApiV1Controller::class, 'index']);
+            $router->get('/clients/@id:[0-9]+', [CustomerApiV1Controller::class, 'show']);
+            $router->post('/clients', [CustomerApiV1Controller::class, 'create']);
+            $router->put('/clients/@id:[0-9]+', [CustomerApiV1Controller::class, 'update']);
+            $router->delete('/clients/@id:[0-9]+', [CustomerApiV1Controller::class, 'delete']);
+        }, [ApiV1DeprecationMiddleware::class]);
+
+        $router->group('/api/v2', function (Router $router): void {
+            $router->get('/clients', [CustomerApiV2Controller::class, 'index']);
+            $router->get('/clients/@id:[0-9]+', [CustomerApiV2Controller::class, 'show']);
+            $router->post('/clients', [CustomerApiV2Controller::class, 'create']);
+            $router->put('/clients/@id:[0-9]+', [CustomerApiV2Controller::class, 'update']);
+            $router->delete('/clients/@id:[0-9]+', [CustomerApiV2Controller::class, 'delete']);
+        });
     }
 }, [SecurityHeadersMiddleware::class]);
+
+$app->map('notFound', function () use ($app): void {
+    $url = (string) $app->request()->url;
+    if (strpos($url, '/api') === 0) {
+        $app->json(['erreur' => 'Route API introuvable'], 404);
+        return;
+    }
+    $app->halt(404, 'Page introuvable.');
+});

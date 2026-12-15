@@ -14,6 +14,11 @@ class CustomerController extends CustomerApiController
         $this->listCustomers([], false);
     }
 
+    protected function resourceUrl(int $id): string
+    {
+        return '/api/v1/clients/' . $id;
+    }
+
     protected function present(Customer $customer): array
     {
         return $customer->toPublicArray();

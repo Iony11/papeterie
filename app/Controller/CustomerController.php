@@ -10,7 +10,6 @@ use flight\database\SimplePdo;
 use flight\Engine;
 use flight\Session;
 use flight\util\Collection;
-use PDO;
 
 class CustomerController
 {
@@ -33,15 +32,10 @@ class CustomerController
         $limit = 10;
         $offset = ($page - 1) * $limit;
 
-        $totalCustomers = (int) $this->db
-            ->runQuery('SELECT COUNT(*) FROM customers WHERE deleted_at IS NULL')
-            ->fetchColumn();
+        $model = new Customer($this->db);
+        $totalCustomers = $model->countActive();
         $totalPages = max(1, (int) ceil($totalCustomers / $limit));
-
-        $customers = $this->db->runQuery(
-            'SELECT * FROM customers WHERE deleted_at IS NULL ORDER BY id DESC LIMIT ? OFFSET ?',
-            [$limit, $offset]
-        )->fetchAll(PDO::FETCH_ASSOC);
+        $customers = $model->listActive(null, null, $limit, $offset);
 
         $this->app->render('customers/index', [
             'customers' => $customers,
@@ -58,7 +52,9 @@ class CustomerController
     public function store(): void
     {
         $data = $this->app->request()->data;
-        $errors = $this->validate($data);
+        $payload = $this->customerPayload($data);
+        $model = new Customer($this->db);
+        $errors = $model->validate($payload);
         if ($errors !== []) {
             $this->app->render('customers/create', ['errors' => $errors, 'data' => $data]);
             return;
@@ -73,13 +69,7 @@ class CustomerController
                 return;
             }
 
-            $customer = new Customer($this->db);
-            $customer->name = trim((string) $data['name']);
-            $customer->email = trim((string) $data['email']);
-            $customer->phone = trim((string) $data['phone']);
-            $customer->address = trim((string) ($data['address'] ?? ''));
-            $customer->city = trim((string) ($data['city'] ?? ''));
-            $customer->save();
+            $model->createFromData($payload);
             $this->db->commit();
         } catch (\Throwable $exception) {
             if ($this->db->inTransaction()) {
@@ -93,9 +83,8 @@ class CustomerController
 
     public function show(int $id): void
     {
-        $customer = new Customer($this->db);
-        $customer->find($id);
-        if (!$customer->isHydrated() || $customer->deleted_at !== null) {
+        $customer = (new Customer($this->db))->findActive($id);
+        if ($customer === null) {
             $this->app->halt(404, 'Client introuvable.');
             return;
         }
@@ -105,9 +94,8 @@ class CustomerController
 
     public function edit(int $id): void
     {
-        $customer = new Customer($this->db);
-        $customer->find($id);
-        if (!$customer->isHydrated() || $customer->deleted_at !== null) {
+        $customer = (new Customer($this->db))->findActive($id);
+        if ($customer === null) {
             $this->app->halt(404, 'Client introuvable.');
             return;
         }
@@ -117,66 +105,46 @@ class CustomerController
 
     public function update(int $id): void
     {
-        $customer = new Customer($this->db);
-        $customer->find($id);
-        if (!$customer->isHydrated() || $customer->deleted_at !== null) {
+        $model = new Customer($this->db);
+        $customer = $model->findActive($id);
+        if ($customer === null) {
             $this->app->halt(404, 'Client introuvable.');
             return;
         }
 
         $data = $this->app->request()->data;
-        $errors = $this->validate($data);
+        $payload = $this->customerPayload($data);
+        $errors = $model->validate($payload);
         if ($errors !== []) {
             $this->app->render('customers/edit', ['errors' => $errors, 'customer' => $customer]);
             return;
         }
 
-        $customer->name = trim((string) $data['name']);
-        $customer->email = trim((string) $data['email']);
-        $customer->phone = trim((string) $data['phone']);
-        $customer->address = trim((string) ($data['address'] ?? ''));
-        $customer->city = trim((string) ($data['city'] ?? ''));
-        $customer->save();
+        $model->updateFromData($id, $payload);
         $this->app->redirect('/customers');
     }
 
     public function delete(int $id): void
     {
-        $customer = new Customer($this->db);
-        $customer->find($id);
-        if (!$customer->isHydrated() || $customer->deleted_at !== null) {
+        $model = new Customer($this->db);
+        if ($model->findActive($id) === null) {
             $this->app->halt(404, 'Client introuvable.');
             return;
         }
 
-        $customer->deleted_at = date('Y-m-d H:i:s');
-        $customer->save();
-        $this->db->insert('audit_logs', [
-            'user_id' => (int) $this->session->get('user_id'),
-            'action' => 'soft_delete',
-            'entity_type' => 'customers',
-            'entity_id' => $id,
-        ]);
+        $model->softDelete($id, (int) $this->session->get('user_id'));
         $this->app->redirect('/customers');
     }
 
-    /** @return array<string,string> */
-    private function validate(Collection $data): array
+    /** @return array<string,mixed> */
+    private function customerPayload(Collection $data): array
     {
-        $errors = [];
-        $name = trim((string) ($data['name'] ?? ''));
-        $email = trim((string) ($data['email'] ?? ''));
-        $phone = trim((string) ($data['phone'] ?? ''));
-
-        if (strlen($name) < 1 || strlen($name) > 120) {
-            $errors['name'] = 'Le nom doit contenir entre 1 et 120 caractères.';
-        }
-        if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
-            $errors['email'] = 'Email invalide.';
-        }
-        if (strlen($phone) < 6 || strlen($phone) > 20) {
-            $errors['phone'] = 'Le téléphone doit contenir entre 6 et 20 caractères.';
-        }
-        return $errors;
+        return [
+            'name' => $data['name'] ?? '',
+            'email' => $data['email'] ?? '',
+            'phone' => $data['phone'] ?? '',
+            'address' => $data['address'] ?? '',
+            'city' => $data['city'] ?? '',
+        ];
     }
 }
