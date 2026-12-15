@@ -41,6 +41,7 @@ class CustomerController
             'customers' => $customers,
             'currentPage' => $page,
             'totalPages' => $totalPages,
+            'can_manage' => $this->canManage(),
         ]);
     }
 
@@ -81,19 +82,24 @@ class CustomerController
         $this->app->redirect('/customers');
     }
 
-    public function show(int $id): void
+    public function show(string $id): void
     {
+        $id = (int) $id;
         $customer = (new Customer($this->db))->findActive($id);
         if ($customer === null) {
             $this->app->halt(404, 'Client introuvable.');
             return;
         }
 
-        $this->app->render('customers/show', ['customer' => $customer]);
+        $this->app->render('customers/show', [
+            'customer' => $customer,
+            'can_manage' => $this->canManage(),
+        ]);
     }
 
-    public function edit(int $id): void
+    public function edit(string $id): void
     {
+        $id = (int) $id;
         $customer = (new Customer($this->db))->findActive($id);
         if ($customer === null) {
             $this->app->halt(404, 'Client introuvable.');
@@ -103,8 +109,9 @@ class CustomerController
         $this->app->render('customers/edit', ['customer' => $customer]);
     }
 
-    public function update(int $id): void
+    public function update(string $id): void
     {
+        $id = (int) $id;
         $model = new Customer($this->db);
         $customer = $model->findActive($id);
         if ($customer === null) {
@@ -124,8 +131,9 @@ class CustomerController
         $this->app->redirect('/customers');
     }
 
-    public function delete(int $id): void
+    public function delete(string $id): void
     {
+        $id = (int) $id;
         $model = new Customer($this->db);
         if ($model->findActive($id) === null) {
             $this->app->halt(404, 'Client introuvable.');
@@ -146,5 +154,10 @@ class CustomerController
             'address' => $data['address'] ?? '',
             'city' => $data['city'] ?? '',
         ];
+    }
+
+    private function canManage(): bool
+    {
+        return in_array($this->session->get('user_role'), ['administrateur', 'gestionnaire'], true);
     }
 }

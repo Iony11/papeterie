@@ -35,18 +35,25 @@ class CategoryController
 
     public function index(): void
     {
-        $this->app->render('categories/index', ['categories' => $this->model->all()]);
+        $this->app->render('categories/index', [
+            'categories' => $this->model->all(),
+            'can_manage' => $this->canManage(),
+        ]);
     }
 
-    public function show(int $id): void
+    public function show(string $id): void
     {
+        $id = (int) $id;
         $category = $this->model->find($id);
         if (!$category) {
             $this->app->halt(404, "La catégorie demandée n'existe pas.");
             return;
         }
 
-        $this->app->render('categories/show', ['category' => $category]);
+        $this->app->render('categories/show', [
+            'category' => $category,
+            'can_manage' => $this->canManage(),
+        ]);
     }
 
     public function create(): void
@@ -84,8 +91,9 @@ class CategoryController
         $this->app->redirect('/categories/' . $id);
     }
 
-    public function edit(int $id): void
+    public function edit(string $id): void
     {
+        $id = (int) $id;
         $category = $this->model->find($id);
         if (!$category) {
             $this->app->halt(404, "La catégorie demandée n'existe pas.");
@@ -99,8 +107,9 @@ class CategoryController
         ]);
     }
 
-    public function update(int $id): void
+    public function update(string $id): void
     {
+        $id = (int) $id;
         if (!$this->model->find($id)) {
             $this->app->halt(404, "La catégorie demandée n'existe pas.");
             return;
@@ -114,8 +123,9 @@ class CategoryController
         $this->app->redirect('/categories/' . $id);
     }
 
-    public function destroy(int $id): void
+    public function destroy(string $id): void
     {
+        $id = (int) $id;
         if ($this->model->delete($id)) {
             $this->db->insert('audit_logs', [
                 'user_id' => (int) $this->session->get('user_id'),
@@ -125,5 +135,10 @@ class CategoryController
             ]);
         }
         $this->app->redirect('/categories');
+    }
+
+    private function canManage(): bool
+    {
+        return in_array($this->session->get('user_role'), ['administrateur', 'gestionnaire'], true);
     }
 }

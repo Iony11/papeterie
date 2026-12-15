@@ -13,29 +13,31 @@ use App\Controller\Api\V1\CustomerController as CustomerApiV1Controller;
 use App\Controller\Api\V2\CustomerController as CustomerApiV2Controller;
 use App\Controller\CategoryController;
 use App\Controller\CustomerController;
-use App\Controller\HomeController;
 use App\Controller\PostController;
 use App\Controller\PreferenceController;
 use App\Controller\TrashController;
 use App\Middleware\AuthenticatedMiddleware;
 use App\Middleware\ApiV1DeprecationMiddleware;
 use App\Middleware\AuthMiddleware;
+use App\Middleware\DataAccessMiddleware;
 use App\Middleware\SecurityHeadersMiddleware;
 use App\Utils\DatabaseFactory;
 use flight\net\Router;
 
 $router->group('', function (Router $router) use ($config): void {
-    $router->get('/', [HomeController::class, 'index']);
+    $router->get('/', [AuthController::class, 'root']);
     $router->get('/login', [AuthController::class, 'login']);
     $router->post('/login', [AuthController::class, 'authenticate']);
     $router->get('/logout', [AuthController::class, 'logout']);
 
-    // The customer list remains public; all customer mutations and detail pages require staff access.
-    $router->get('/customers', [CustomerController::class, 'index']);
+    $router->group('/customers', function (Router $router): void {
+        $router->get('', [CustomerController::class, 'index']);
+        $router->get('/@id:[0-9]+', [CustomerController::class, 'show']);
+    }, [DataAccessMiddleware::class]);
+
     $router->group('/customers', function (Router $router): void {
         $router->get('/create', [CustomerController::class, 'create']);
         $router->post('/', [CustomerController::class, 'store']);
-        $router->get('/@id:[0-9]+', [CustomerController::class, 'show']);
         $router->get('/@id:[0-9]+/edit', [CustomerController::class, 'edit']);
         $router->post('/@id:[0-9]+', [CustomerController::class, 'update']);
         $router->post('/@id:[0-9]+/delete', [CustomerController::class, 'delete']);
@@ -43,9 +45,12 @@ $router->group('', function (Router $router) use ($config): void {
 
     $router->group('/categories', function (Router $router): void {
         $router->get('', [CategoryController::class, 'index']);
+        $router->get('/@id:[0-9]+', [CategoryController::class, 'show']);
+    }, [DataAccessMiddleware::class]);
+
+    $router->group('/categories', function (Router $router): void {
         $router->get('/create', [CategoryController::class, 'create']);
         $router->post('/', [CategoryController::class, 'store']);
-        $router->get('/@id:[0-9]+', [CategoryController::class, 'show']);
         $router->get('/@id:[0-9]+/edit', [CategoryController::class, 'edit']);
         $router->post('/@id:[0-9]+', [CategoryController::class, 'update']);
         $router->post('/@id:[0-9]+/delete', [CategoryController::class, 'destroy']);

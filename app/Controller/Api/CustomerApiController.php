@@ -50,8 +50,9 @@ abstract class CustomerApiController
         $this->listResponse($items, $page, $limit, $total);
     }
 
-    public function show(int $id): void
+    public function show(string $id): void
     {
+        $id = (int) $id;
         $customer = $this->customers->findActive($id);
         if ($customer === null) {
             $this->notFound();
@@ -82,8 +83,9 @@ abstract class CustomerApiController
         $this->app->json($this->present($created), 201);
     }
 
-    public function update(int $id): void
+    public function update(string $id): void
     {
+        $id = (int) $id;
         if ($this->customers->findActive($id) === null) {
             $this->notFound();
             return;
@@ -107,8 +109,9 @@ abstract class CustomerApiController
         $this->app->json($this->present($updated));
     }
 
-    public function delete(int $id): void
+    public function delete(string $id): void
     {
+        $id = (int) $id;
         if (!$this->customers->softDelete($id, (int) $this->session->get('user_id'))) {
             $this->notFound();
             return;

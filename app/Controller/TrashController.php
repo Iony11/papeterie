@@ -66,14 +66,14 @@ class TrashController
         $this->app->redirect('/trash');
     }
 
-    public function restoreCustomer(int $id): void
+    public function restoreCustomer(string $id): void
     {
-        $this->restore('customers', $id);
+        $this->restore('customers', (int) $id);
     }
 
-    public function restoreCategory(int $id): void
+    public function restoreCategory(string $id): void
     {
-        $this->restore('categories', $id);
+        $this->restore('categories', (int) $id);
     }
 
     public function destroy(string $entityType, int $id): void
@@ -109,14 +109,14 @@ class TrashController
         $this->app->redirect('/trash');
     }
 
-    public function destroyCustomer(int $id): void
+    public function destroyCustomer(string $id): void
     {
-        $this->destroy('customers', $id);
+        $this->destroy('customers', (int) $id);
     }
 
-    public function destroyCategory(int $id): void
+    public function destroyCategory(string $id): void
     {
-        $this->destroy('categories', $id);
+        $this->destroy('categories', (int) $id);
     }
 
     private function tableFor(string $entityType): ?string

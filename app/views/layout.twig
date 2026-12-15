@@ -18,14 +18,22 @@
         <div class="nav-wrap">
             <a class="brand" href="{{ base_url }}"><span class="brand-mark">✳</span><span>MadaPapeterie<small>gestion de boutique</small></span></a>
             <nav class="nav" aria-label="Navigation principale">
-                <a href="{{ base_url }}">{{ language == 'en' ? 'Home' : 'Accueil' }}</a>
-                <a href="{{ base_url }}customers">{{ language == 'en' ? 'Customers' : 'Clients' }}</a>
-                <a href="{{ base_url }}categories">{{ language == 'en' ? 'Categories' : 'Catégories' }}</a>
-                <a href="{{ base_url }}posts">{{ language == 'en' ? 'Articles' : 'Articles' }}</a>
-                <a href="{{ base_url }}trash">{{ language == 'en' ? 'Trash' : 'Corbeille' }}</a>
-                <a href="{{ base_url }}preferences">{{ language == 'en' ? 'Preferences' : 'Préférences' }}</a>
+                {% if user_id %}
+                    {% if user_role != 'visiteur' %}
+                        <a href="{{ base_url }}customers">{{ language == 'en' ? 'Customers' : 'Clients' }}</a>
+                        <a href="{{ base_url }}categories">{{ language == 'en' ? 'Categories' : 'Catégories' }}</a>
+                    {% endif %}
+                    <a href="{{ base_url }}posts">{{ language == 'en' ? 'Articles' : 'Articles' }}</a>
+                    {% if user_role in ['administrateur', 'gestionnaire'] %}
+                        <a href="{{ base_url }}trash">{{ language == 'en' ? 'Trash' : 'Corbeille' }}</a>
+                    {% endif %}
+                    <a href="{{ base_url }}preferences">{{ language == 'en' ? 'Preferences' : 'Préférences' }}</a>
+                    <a href="{{ base_url }}logout">{{ language == 'en' ? 'Log out' : 'Déconnexion' }}</a>
+                {% else %}
+                    <a href="{{ base_url }}login">{{ language == 'en' ? 'Sign in' : 'Connexion' }}</a>
+                {% endif %}
             </nav>
-            <span class="nav-note">{{ language == 'en' ? 'Your workspace' : 'Votre espace de gestion' }}</span>
+            <span class="nav-note">{{ user_id ? user_role : (language == 'en' ? 'Public access' : 'Accès public') }}</span>
         </div>
     </header>
     <main>{% block body %}{% endblock %}</main>

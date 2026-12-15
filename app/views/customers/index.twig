@@ -1,13 +1,13 @@
 {% extends 'layout.twig' %}
 {% block title %}Clients{% endblock %}
 {% block body %}
-<div class="page-head"><div><p class="eyebrow">Répertoire</p><h1>Vos clients</h1><p class="subtitle">Consultez et gérez les contacts de votre boutique.</p></div><a class="btn btn-primary" href="{{ base_url }}customers/create">＋ Ajouter un client</a></div>
+<div class="page-head"><div><p class="eyebrow">Répertoire</p><h1>Vos clients</h1><p class="subtitle">Consultez et gérez les contacts de votre boutique.</p></div>{% if can_manage %}<a class="btn btn-primary" href="{{ base_url }}customers/create">＋ Ajouter un client</a>{% endif %}</div>
 <section class="panel">
     <div class="panel-head"><h2>Liste des clients</h2><span class="muted">Page {{ currentPage }} sur {{ totalPages > 0 ? totalPages : 1 }}</span></div>
     <div class="table-wrap"><table><thead><tr><th>Référence</th><th>Nom</th><th>E-mail</th><th>Téléphone</th><th>Ville</th><th>Actions</th></tr></thead><tbody>
     {% for customer in customers %}<tr>
         <td><span class="id-tag">#{{ customer.id }}</span></td><td><strong>{{ customer.name }}</strong></td><td>{{ customer.email }}</td><td>{{ customer.phone }}</td><td>{{ customer.city ?: '—' }}</td>
-        <td><div class="actions"><a class="btn btn-sm" href="{{ base_url }}customers/{{ customer.id }}">Voir</a><a class="btn btn-sm" href="{{ base_url }}customers/{{ customer.id }}/edit">Modifier</a><form action="{{ base_url }}customers/{{ customer.id }}/delete" method="POST"><button class="btn-sm btn-danger" type="submit" onclick="return confirm('Supprimer ce client ?')">Supprimer</button></form></div></td>
+        <td><div class="actions"><a class="btn btn-sm" href="{{ base_url }}customers/{{ customer.id }}">Voir</a>{% if can_manage %}<a class="btn btn-sm" href="{{ base_url }}customers/{{ customer.id }}/edit">Modifier</a><form action="{{ base_url }}customers/{{ customer.id }}/delete" method="POST"><button class="btn-sm btn-danger" type="submit" onclick="return confirm('Supprimer ce client ?')">Supprimer</button></form>{% endif %}</div></td>
     </tr>{% else %}<tr><td colspan="6"><div class="empty"><div class="empty-mark">♧</div><strong>Aucun client pour le moment</strong><div>Ajoutez un client pour le retrouver ici.</div></div></td></tr>{% endfor %}
     </tbody></table></div>
     <div class="pagination"><span>Affichage des clients</span><div class="actions">{% if currentPage > 1 %}<a class="btn btn-sm" href="{{ base_url }}customers?page={{ currentPage - 1 }}">← Précédent</a>{% else %}<span class="btn btn-sm muted">← Précédent</span>{% endif %}<strong>Page {{ currentPage }}</strong>{% if currentPage < totalPages %}<a class="btn btn-sm" href="{{ base_url }}customers?page={{ currentPage + 1 }}">Suivant →</a>{% else %}<span class="btn btn-sm muted">Suivant →</span>{% endif %}</div></div>
